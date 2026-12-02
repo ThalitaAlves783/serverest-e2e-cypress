@@ -1,0 +1,14 @@
+{
+  "name": "serverest-e2e-cypress",
+  "version": "1.0.0",
+  "description": "Testes end-to-end do front-end da ServeRest com Cypress, combinando API e interface",
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run"
+  },
+  "author": "Thalita Alves",
+  "license": "MIT",
+  "devDependencies": {
+    "cypress": "^15.0.0"
+  }
+}
