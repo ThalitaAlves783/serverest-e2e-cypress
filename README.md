@@ -13,7 +13,7 @@ Sou analista de QA certificada **ISTQB® CTFL v4.0**, em transição para automa
 | Login | Exibe o formulário de login | ✅ Automatizado |
 | Login | Login com usuário administrador (usuário criado via API) | ✅ Automatizado |
 | Login | Login com senha inválida (usuário criado via API, senha errada na tela) | ✅ Automatizado |
-| Usuários | Cadastro pela tela, confirmado pela API | 🔜 Próximo |
+| Usuários | Cadastro de administrador pela tela, confirmado pela API (GET /usuarios?email=) | ✅ Automatizado |
 | Produtos | Admin cadastra produto e ele aparece na listagem | 🔜 Próximo |
 
 ## Decisões de teste
@@ -21,6 +21,8 @@ Sou analista de QA certificada **ISTQB® CTFL v4.0**, em transição para automa
 - **Seletores estáveis:** os elementos são encontrados por `data-testid`, atributo próprio para testes, que não muda quando o visual da página muda.
 - **Preparação pela API:** em vez de clicar em telas para criar o usuário, o teste usa `cy.request` e cadastra direto pela API. A interface é usada só para o que está sendo testado.
 - **Dados únicos a cada execução:** e-mails gerados com `Date.now()`, para os testes não dependerem de dados que já existem numa aplicação pública e compartilhada.
+- **Verificação em duas camadas:** no cadastro pela tela, o teste não confia só na mensagem de sucesso; consulta a API para confirmar que o usuário foi gravado com os dados certos.
+- **Espera ajustada só onde precisa:** o redirecionamento após o cadastro passa dos 4 s padrão do Cypress (o front faz login automático antes). O timeout foi aumentado apenas nessa asserção, depois de confirmar a causa pelas requisições no time travel.
 - **Arrange → Act → Assert:** cada teste prepara o próprio cenário, executa a ação e verifica o resultado.
 
 ## Como rodar
@@ -40,7 +42,8 @@ npm test          # roda todos os testes no terminal
 - [x] Configuração do Cypress e primeiro teste
 - [x] Login com usuário criado via API
 - [x] Login inválido
-- [ ] Cadastro de usuário e de produto
+- [x] Cadastro de usuário pela tela, confirmado pela API
+- [ ] Cadastro de produto pelo admin
 - [ ] Testes rodando no GitHub Actions a cada commit
 
 ## Contato
