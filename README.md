@@ -12,7 +12,7 @@ Sou analista de QA certificada **ISTQB® CTFL v4.0**, em transição para automa
 |---|---|---|
 | Login | Exibe o formulário de login | ✅ Automatizado |
 | Login | Login com usuário administrador (usuário criado via API) | ✅ Automatizado |
-| Login | Login com senha inválida | 🔜 Próximo |
+| Login | Login com senha inválida (usuário criado via API, senha errada na tela) | ✅ Automatizado |
 | Usuários | Cadastro pela tela, confirmado pela API | 🔜 Próximo |
 | Produtos | Admin cadastra produto e ele aparece na listagem | 🔜 Próximo |
 
@@ -39,7 +39,7 @@ npm test          # roda todos os testes no terminal
 
 - [x] Configuração do Cypress e primeiro teste
 - [x] Login com usuário criado via API
-- [ ] Login inválido
+- [x] Login inválido
 - [ ] Cadastro de usuário e de produto
 - [ ] Testes rodando no GitHub Actions a cada commit
 
