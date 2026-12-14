@@ -14,9 +14,10 @@ describe("Cadastro de usuário", () => {
     cy.get('[data-testid="password"]').type(usuario.password);
     cy.get('[data-testid="checkbox"]').check();
     cy.get('[data-testid="cadastrar"]').click();
+    cy.contains("Cadastro realizado com sucesso").should("be.visible");
 
     // Assert 1: a tela reagiu
-    cy.url({ timeout: 10000 }).should("include", "https://front.serverest.dev/admin/home");
+    cy.url({ timeout: 10000 }).should("include", "admin/home");
 
     // Assert 2: o back gravou de verdade
     cy.request("GET", `https://serverest.dev/usuarios?email=${usuario.email}`).then((resposta) => {
