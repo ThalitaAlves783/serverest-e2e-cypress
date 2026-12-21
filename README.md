@@ -26,6 +26,7 @@ Sou analista de QA certificada **ISTQB® CTFL v4.0**, em transição para automa
 - **Verificação em duas camadas:** no cadastro pela tela, o teste não confia só na mensagem de sucesso; consulta a API para confirmar que o usuário foi gravado com os dados certos.
 - **Espera ajustada só onde precisa:** o redirecionamento após o cadastro passa dos 4 s padrão do Cypress (o front faz login automático antes). O timeout foi aumentado apenas nessa asserção, depois de confirmar a causa pelas requisições no time travel.
 - **Comando customizado `cy.loginAdmin()`:** cria um administrador via API e faz login pela tela. Fica em `cypress/support/commands.js` e evita repetir o mesmo login em todo teste que precisa de admin.
+- **Limpeza dos dados de teste:** o produto criado é apagado pela API num bloco `after()`, que roda mesmo se o teste falhar. A limpeza confere a mensagem e não só o status, porque a ServeRest devolve 200 também quando nada é excluído.
 - **Integração contínua:** os testes rodam no GitHub Actions a cada push e pull request. Quando algum falha, os prints tirados pelo Cypress são salvos como artefato da execução, para investigar a falha sem precisar reproduzi-la.
 - **Arrange → Act → Assert:** cada teste prepara o próprio cenário, executa a ação e verifica o resultado.
 

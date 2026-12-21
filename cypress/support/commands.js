@@ -13,4 +13,12 @@ Cypress.Commands.add("loginAdmin", () => {
   cy.get('[data-testid="senha"]').type(admin.password);
   cy.get('[data-testid="entrar"]').click();
   cy.url().should("include", "admin/home");
+
+  // Login também pela API, para guardar o token usado na limpeza dos dados
+  cy.request("POST", "https://serverest.dev/login", {
+    email: admin.email,
+    password: admin.password,
+  }).then((resposta) => {
+    Cypress.env("token", resposta.body.authorization);
+  });
 });

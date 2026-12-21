@@ -1,4 +1,19 @@
 describe("Produtos", () => {
+  let produtoId;
+
+  // Limpeza: apaga o produto criado, mesmo que o teste tenha falhado
+  after(() => {
+    if (!produtoId) return;
+
+    cy.request({
+      method: "DELETE",
+      url: `https://serverest.dev/produtos/${produtoId}`,
+      headers: { Authorization: Cypress.env("token") },
+    }).then((resposta) => {
+      expect(resposta.status).to.eq(200);
+      expect(resposta.body.message).to.eq("Registro excluído com sucesso");
+    });
+  });
 
   it("admin cadastra produto e ele aparece na listagem", () => {
     const produto = {
@@ -27,6 +42,7 @@ describe("Produtos", () => {
     cy.request("GET", `https://serverest.dev/produtos?nome=${produto.nome}`).then((resposta) => {
       expect(resposta.body.quantidade).to.eq(1);
       expect(resposta.body.produtos[0].preco).to.eq(150);
+      produtoId = resposta.body.produtos[0]._id;
     });
   });
 
