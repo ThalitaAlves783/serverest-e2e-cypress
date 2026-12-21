@@ -1,5 +1,6 @@
 describe("Produtos", () => {
   let produtoId;
+  let token;
 
   // Limpeza: apaga o produto criado, mesmo que o teste tenha falhado
   after(() => {
@@ -8,7 +9,7 @@ describe("Produtos", () => {
     cy.request({
       method: "DELETE",
       url: `https://serverest.dev/produtos/${produtoId}`,
-      headers: { Authorization: Cypress.env("token") },
+      headers: { Authorization: token },
     }).then((resposta) => {
       expect(resposta.status).to.eq(200);
       expect(resposta.body.message).to.eq("Registro excluído com sucesso");
@@ -24,7 +25,9 @@ describe("Produtos", () => {
     };
 
     // Arrange
-    cy.loginAdmin();
+    cy.loginAdmin().then((tokenAdmin) => {
+      token = tokenAdmin;
+    });
 
     // Act
     cy.visit("/admin/cadastrarprodutos");
