@@ -26,7 +26,7 @@ describe("Produtos", () => {
     // Assert 2: o back
     cy.request("GET", `https://serverest.dev/produtos?nome=${produto.nome}`).then((resposta) => {
       expect(resposta.body.quantidade).to.eq(1);
-      expect(resposta.body.produtos[0].preco).to.eq(150);
+      expect(resposta.body.produtos[0].preco).to.eq(149.9);
     });
   });
 
