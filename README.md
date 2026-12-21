@@ -1,5 +1,7 @@
 # Testes E2E · ServeRest 🧪
 
+[![Teste E2E Cypress](https://github.com/ThalitaAlves783/serverest-e2e-cypress/actions/workflows/cypress.yml/badge.svg)](https://github.com/ThalitaAlves783/serverest-e2e-cypress/actions/workflows/cypress.yml)
+
 Testes end-to-end do front-end da [ServeRest](https://front.serverest.dev) com **Cypress**.
 
 O diferencial deste projeto: ele testa o **mesmo sistema** do meu projeto [serverest-api-tests](https://github.com/ThalitaAlves783/serverest-api-tests), agora pela **interface**, e combina as duas camadas. Os dados de teste são **criados pela API** e o comportamento é **verificado pela tela**, deixando os testes mais rápidos e estáveis.
@@ -24,6 +26,7 @@ Sou analista de QA certificada **ISTQB® CTFL v4.0**, em transição para automa
 - **Verificação em duas camadas:** no cadastro pela tela, o teste não confia só na mensagem de sucesso; consulta a API para confirmar que o usuário foi gravado com os dados certos.
 - **Espera ajustada só onde precisa:** o redirecionamento após o cadastro passa dos 4 s padrão do Cypress (o front faz login automático antes). O timeout foi aumentado apenas nessa asserção, depois de confirmar a causa pelas requisições no time travel.
 - **Comando customizado `cy.loginAdmin()`:** cria um administrador via API e faz login pela tela. Fica em `cypress/support/commands.js` e evita repetir o mesmo login em todo teste que precisa de admin.
+- **Integração contínua:** os testes rodam no GitHub Actions a cada push e pull request. Quando algum falha, os prints tirados pelo Cypress são salvos como artefato da execução, para investigar a falha sem precisar reproduzi-la.
 - **Arrange → Act → Assert:** cada teste prepara o próprio cenário, executa a ação e verifica o resultado.
 
 ## Como rodar
@@ -45,7 +48,7 @@ npm test          # roda todos os testes no terminal
 - [x] Login inválido
 - [x] Cadastro de usuário pela tela, confirmado pela API
 - [x] Cadastro de produto pelo admin
-- [ ] Testes rodando no GitHub Actions a cada commit
+- [x] Testes rodando no GitHub Actions a cada commit
 
 ## Contato
 

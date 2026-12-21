@@ -21,3 +21,10 @@ jobs:
 
       - name: Roda os testes E2E
         uses: cypress-io/github-action@v7
+
+      - name: Salva os prints das falhas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prints-das-falhas
+          path: cypress/screenshots/
